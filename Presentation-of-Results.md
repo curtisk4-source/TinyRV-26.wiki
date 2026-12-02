@@ -53,9 +53,6 @@ Running `run_tests.sh` via the terminal, we see all 10 test suites pass. Our imp
    ALL TESTBENCH SUITES PASSED!
 ==================================
 ```
-A beautiful sight… but that's not quite good enough—let's put it on the DE1-SoC and verify all 10 preloaded programs on hardware.
----
-
 # Quartus Prime Synthesis & Timing Results
 
 Compiling the complete system (`fpga.v` top-level wrapper and `tiny_riscv` core) in Intel Quartus Prime 23.1std.0 for the Cyclone V (`5CSEMA5F31C6`) confirms that the architectural simplifications achieved both low hardware overhead and timing closure at the board's native 50 MHz clock frequency:
