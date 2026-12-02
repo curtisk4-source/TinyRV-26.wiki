@@ -1,6 +1,15 @@
 ### **TinyRV-26 Wiki**
 * [[Home]] (Overview & ISA)
 
+### **Project Requirements**
+* [[High-Level Description of Problem]]
+* [[Relevant Background Information]]
+* [[High-Level Design Description]]
+* [[Presentation of Results]]
+* [[Conclusion]]
+* [[Pictures, Videos of System & Design]]
+* [[Citations]]
+
 ### **CPU Pipeline Stages & Implementation**
 * [[Fetch (IF)]]
 * [[Decode (ID)]]
@@ -17,15 +26,6 @@
 * [[Top-Level Module and Control Verification Coverage]]
 * [[TinyRV-26 on DE1-SOC]]
 * [[Quartus Prime Synthesis and Timing Results]]
-
-### **Project Requirements**
-* [[High-Level Description of Problem]]
-* [[Relevant Background Information]]
-* [[High-Level Design Description]]
-* [[Presentation of Results]]
-* [[Conclusion]]
-* [[Pictures, Videos of System & Design]]
-* [[Citations]]
 
 ### **Guides & Attribution**
 * [[Extending TinyRV-26: Developer and Classmate Guide]]
