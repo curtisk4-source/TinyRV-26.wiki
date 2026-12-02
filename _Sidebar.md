@@ -19,9 +19,9 @@
 * [[Quartus Prime Synthesis and Timing Results]]
 
 ### **Project Requirements**
-* [[High-level Description of Problem]]
+* [[High-Level Description of Problem]]
 * [[Relevant Background Information]]
-* [[High-level Design Description]]
+* [[High-Level Design Description]]
 * [[Presentation of Results]]
 * [[Conclusion]]
 * [[Pictures, Videos of System & Design]]
