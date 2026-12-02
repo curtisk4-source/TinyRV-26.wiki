@@ -1,26 +1,14 @@
 # TinyRV-26: 32-Bit RISC-V Processor on the Terasic DE1-SoC FPGA
 
-## Table of Contents
-1. [Problem Description & Project Background](#problem-description--project-background)
-2. [Introduction to ISAs and the TinyRV-26 Instruction Set](#introduction-to-isas-and-the-tinyrv-26-instruction-set)
-3. [CPU Instruction Pipeline](#cpu-instruction-pipeline)
-4. [System Overview and Architecture](#system-overview-and-architecture)
-5. [Internal Component Implementation & Verification Coverage](#internal-component-implementation--verification-coverage-with-icarus-verilog)
-   * [Fetch (IF)](#fetch-if)
-   * [Decode (ID)](#decode-id)
-   * [Execute (EX)](#execute-ex)
-   * [Memory (MEM)](#memory-mem)
-   * [Writeback (WB) & Next-PC Logic](#writeback-wb--next-pc-logic)
-   * [Top-Level CPU Core (`tiny_riscv.v`)](#top-level-cpu-core-tiny_riscvv)
-6. [Control via the DE1-SoC (`fpga.v`)](#control-via-the-de1-soc-fpgav)
-7. [Compiling Bare-Metal C Code into RISC-V Machine Code](#compiling-bare-metal-c-code-into-risc-v-machine-code)
-8. [Top-Level Module & Control Verification Coverage](#top-level-module--control-verification-coverage)
-9. [TinyRV-26 on DE1-SoC & Hardware Demo](#tinyrv-26-on-de1-soc)
-10. [Quartus Prime Synthesis & Timing Results](#quartus-prime-synthesis--timing-results)
-11. [Extending TinyRV-26: Developer & Classmate Guide](#extending-tinyrv-26-developer--classmate-guide)
-12. [Conclusion](#conclusion)
-13. [Code Attributions](#code-attributions)
-14. [References](#references)
+**Course:** ECE 287 – Digital Systems Design  
+**Target Hardware:** Terasic DE1-SoC (Intel Cyclone V `5CSEMA5F31C6`)  
+
+### Wiki Navigation
+* **[1. Overview & ISA Specification](Home)** *(Current Page)*
+* **[2. CPU Core Architecture & Datapath](CPU-Core-Architecture)**
+* **[3. DE1-SoC Control & C Compilation Pipeline](DE1-SoC-Control-and-Compilation)**
+* **[4. Verification, Synthesis & Hardware Demo](Verification-and-Results)**
+* **[5. Developer Guide, Conclusion & Citations](Developer-Guide-and-Citations)**
 
 ---
 
@@ -89,25 +77,21 @@ We will orient our discussion around a high-level overview of the algorithm a CP
 4. **Memory (`MEM`)**
 5. **Writeback (`WB`)**
 
-These stages and the execution of their various functionalities rely on several core internal components we will define and implement later. The top-level module brings these components together to form a functional single-cycle CPU core.
+These stages and the execution of their various functionalities rely on several core internal components defined in **[CPU Core Architecture & Datapath](CPU-Core-Architecture)**. The top-level module brings these components together to form a functional single-cycle CPU core.
 
 ---
 
 ## System Overview and Architecture
 
-A block diagram of the completed cpu core, including fpga control, is show below:
+A block diagram of the completed CPU core, including FPGA top-level control, is shown below:
 
-<img width="1376" height="768" alt="FPGA Top-Level Wrapper (fpga v)   CPU Core System Block Diagram" src="https://github.com/user-attachments/assets/a8eebd79-5106-4248-9c77-42431c2bea83" />
+![FPGA Top-Level Wrapper and Tiny RISC-V CPU Core Block Diagram](REPLACE_WITH_FPGA_TOP_LEVEL_IMAGE_URL)
 
 A summary of the signal flow is as follows:
-* `SW[3:0]` selects from one of 10 predefined program slots. These slots contain preloaded compiled C-code tests of the CPU’s functionality and are discussed in more detail later. `KEY[1]` is debounced to trigger the FPGA FSM, which sets `start_pc = {16'b0, SW[3:0], 12'b0}` and starts `tiny_riscv`.
-* `pc` fetches from the 256-word `instruction_memory` ROM, `control_unit` decodes the instruction, and `alu`/`data_memory` execute and write back to `register_file`.
-* When `EBREAK` (defined as `0x00100073`) is reached, `done` asserts and the FSM latches `a0` into `results[program_number]`. This result is displayed on `HEX5–HEX0` via `seven_seg_decoder`.
-
-A more detailed, datapath-only diagram of the `tiny_riscv` module is presented in the [Top-Level CPU Core (`tiny_riscv.v`)](#top-level-cpu-core-tiny_riscvv) section after we cover the exact implementation of each core internal component of the CPU.
+* **Control & Setup** – `SW[3:0]` selects from one of 10 predefined program slots. These slots contain preloaded compiled C-code tests of the CPU’s functionality and are discussed in more detail in **[DE1-SoC Control & C Compilation Pipeline](DE1-SoC-Control-and-Compilation)**. `KEY[1]` is debounced to trigger the FPGA FSM, which sets `start_pc = {16'b0, SW[3:0], 12'b0}` and starts `tiny_riscv`.
+* **Datapath** – `pc` fetches from the 256-word `instruction_memory` ROM, `control_unit` decodes the instruction, and `alu`/`data_memory` execute and write back to `register_file`.
+* **Output** – When `EBREAK` (defined as `0x00100073`) is reached, `done` asserts and the FSM latches `a0` into `results[program_number]`. This result is displayed on `HEX5–HEX0` via `seven_seg_decoder`.
 
 ---
 
-## Internal Component Implementation & Verification Coverage with Icarus Verilog
-
-In my initial project proposal, I outlined the process by which I would build out testbenches and simulate my modules to ensure they were working correctly. I followed this approach to the letter during my project, using Icarus Verilog via the MSYS2 build environment. In addition to covering my Verilog implementation, I will discuss the test groups and assertions I used in my test cases.
+**Next Page:** **[2. CPU Core Architecture & Datapath →](CPU-Core-Architecture)**
