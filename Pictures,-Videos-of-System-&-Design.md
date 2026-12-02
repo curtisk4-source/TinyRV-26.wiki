@@ -1,6 +1,6 @@
 # TinyRV-26 on DE1-SoC
 
-After flashing the DE1-SoC, the following encoding can be used to run programs 0–9. If the output on the hexadecimal display matches our expected results, we have completed our Final Project.
+After flashing the DE1-SoC, the following encoding can be used to run programs 0–9. If the outputs on the hexadecimal display matches our expected results, we have completed our Final Project.
 
 | Program | `SW[3:0]` (`SW3 SW2 SW1 SW0`) | Expected `HEX5–HEX0` Display | Decimal Equivalent | Instructions Verified |
 | :---: | :--- | :---: | :---: | :--- |
