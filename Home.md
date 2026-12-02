@@ -77,7 +77,7 @@ These stages and the execution of their various functionalities rely on several 
 
 A block diagram of the completed cpu core, including fpga control, is show below:
 
-![FPGA Top-Level wrapper module "fpga" on DE1-SoC board](images/fpga_top_level.png)
+<img width="1376" height="768" alt="FPGA Top-Level Wrapper (fpga v)   CPU Core System Block Diagram" src="https://github.com/user-attachments/assets/8c5f4d86-5be3-4863-b265-b6532dacaf20" />
 
 A summary of the signal flow is as follows:
 
