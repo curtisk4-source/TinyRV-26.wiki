@@ -3,13 +3,6 @@
 **Course:** ECE 287 – Digital Systems Design  
 **Target Hardware:** Terasic DE1-SoC (Intel Cyclone V `5CSEMA5F31C6`)  
 
-### Wiki Navigation
-* **[1. Overview & ISA Specification](Home)** *(Current Page)*
-* **[2. CPU Core Architecture & Datapath](CPU-Core-Architecture)**
-* **[3. DE1-SoC Control & C Compilation Pipeline](DE1-SoC-Control-and-Compilation)**
-* **[4. Verification, Synthesis & Hardware Demo](Verification-and-Results)**
-* **[5. Developer Guide, Conclusion & Citations](Developer-Guide-and-Citations)**
-
 ---
 
 ## Problem Description & Project Background
@@ -94,4 +87,12 @@ A summary of the signal flow is as follows:
 
 ---
 
-**Next Page:** **[2. CPU Core Architecture & Datapath →](CPU-Core-Architecture)**
+## Wiki Documentation Map
+
+| Section | Contents |
+| :--- | :--- |
+| **[1. Overview & ISA Specification](Home)** | Problem background, TinyRV-26 ISA breakdown, pipeline overview, and top-level system architecture. |
+| **[2. CPU Core Architecture & Datapath](CPU-Core-Architecture)** | Datapath diagram and module-by-module implementation (`program_counter`, `instruction_memory`, `control_unit`, `immediate_generator`, `register_file`, `alu`, `data_memory`, `writeback`, `pc_logic`, and `tiny_riscv`). |
+| **[3. DE1-SoC Control & C Compilation Pipeline](DE1-SoC-Control-and-Compilation)** | `fpga.v` top-level wrapper, 4-state execution FSM, and bare-metal C-to-`.mem` compilation pipeline. |
+| **[4. Verification, Synthesis & Hardware Demo](Verification-and-Results)** | Icarus Verilog testbenches (630/630 assertions), Quartus Prime synthesis metrics ($F_{max} = 56.03\text{ MHz}$), DE1-SoC program table, and video demo. |
+| **[5. Developer Guide, Conclusion & Citations](Developer-Guide-and-Citations)** | Guide to adding C programs or RV32I instructions, conclusion, code attributions, and IEEE references. |
