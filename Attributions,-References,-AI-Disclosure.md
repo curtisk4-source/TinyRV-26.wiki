@@ -17,26 +17,26 @@ To satisfy course attribution requirements, the table below distinguishes module
 
 ## References
 
-[1] YouTube, "RISCV CPU Design in System Verilog," YouTube, Chip Design with Rashid. [Online]. Available: https://www.youtube.com/watch?v=5rZKeeqPsYI. [Accessed: Oct. 27, 2026].
+[1] YouTube, "RISCV CPU Design in System Verilog," YouTube, Chip Design with Rashid. [Online]. Available: https://www.youtube.com/watch?v=5rZKeeqPsYI. [Accessed: Sept. 25, 2026].
 
-[2] E. Biju, "emil-risc-v: 32 bit RISC-V CPU implementation in Verilog," GitHub. [Online]. Available: https://github.com/emilbiju/emil-risc-v. [Accessed: Oct. 27, 2026].
+[2] E. Biju, "emil-risc-v: 32 bit RISC-V CPU implementation in Verilog," GitHub. [Online]. Available: https://github.com/emilbiju/emil-risc-v. [Accessed: Oct. 1, 2026].
 
-[3] EcrioniX, "The Plan—What We're Going to Build," RISC-V from Scratch, Jun. 6, 2026. [Online]. Available: https://ecrionix.org/riscv-from-scratch/day-01-introduction-and-plan/. [Accessed: Oct. 27, 2026].
+[3] EcrioniX, "The Plan—What We're Going to Build," RISC-V from Scratch, Jun. 6, 2026. [Online]. Available: https://ecrionix.org/riscv-from-scratch/day-01-introduction-and-plan/. [Accessed: Sept. 27, 2026].
 
-[4] C. Batten, "ECE 6745 Handout: TinyRV1 and TinyRV2 Instruction Set Architecture," Cornell University School of Electrical and Computer Engineering, 2016. [Online]. Available: https://www.csl.cornell.edu/courses/ece6745/handouts/ece6745-tinyrv-isa.txt. [Accessed: Oct. 27, 2026].
+[4] C. Batten, "ECE 6745 Handout: TinyRV1 and TinyRV2 Instruction Set Architecture," Cornell University School of Electrical and Computer Engineering, 2016. [Online]. Available: https://www.csl.cornell.edu/courses/ece6745/handouts/ece6745-tinyrv-isa.txt. [Accessed: Oct. 1, 2026].
 
-[5] L. Ionescu, "xPack GNU RISC-V Embedded GCC (riscv-none-elf-gcc-xpack)," GitHub, Oct. 23, 2025. [Online]. Available: https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack. [Accessed: Oct. 27, 2026].
+[5] L. Ionescu, "xPack GNU RISC-V Embedded GCC (riscv-none-elf-gcc-xpack)," GitHub, Oct. 23, 2025. [Online]. Available: https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack. [Accessed: Nov. 27, 2026].
 
-[6] RISC-V International, "The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA (Ratified Specifications)," RISC-V.org. [Online]. Available: https://riscv.org/specifications/ratified/. [Accessed: Oct. 27, 2026].
+[6] RISC-V International, "The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA (Ratified Specifications)," RISC-V.org. [Online]. Available: https://riscv.org/specifications/ratified/. [Accessed: Oct. 20, 2026].
 
-[7] Hushon, "Tiny-RISCV-CPU: Verilog Implementation of Tiny RISC-V," GitHub. [Online]. Available: https://github.com/hushon/Tiny-RISCV-CPU. [Accessed: Oct. 27, 2026].
+[7] Hushon, "Tiny-RISCV-CPU: Verilog Implementation of Tiny RISC-V," GitHub. [Online]. Available: https://github.com/hushon/Tiny-RISCV-CPU. [Accessed: Oct. 1, 2026].
 
-[8] M. Otto, "Tiny RISC-V Processor Project Overview," GitHub Pages. [Online]. Available: https://matthew-otto.github.io/projects/tiny-riscv/. [Accessed: Oct. 27, 2026].
+[8] M. Otto, "Tiny RISC-V Processor Project Overview," GitHub Pages. [Online]. Available: https://matthew-otto.github.io/projects/tiny-riscv/. [Accessed: Nov. 16, 2026].
 
-[9] E. Roberts, "RISC Architecture and Instruction Pipelining," Stanford University CS. [Online]. Available: https://cs.stanford.edu/people/eroberts/courses/soco/projects/risc/pipelining/index.html. [Accessed: Oct. 27, 2026].
+[9] E. Roberts, "RISC Architecture and Instruction Pipelining," Stanford University CS. [Online]. Available: https://cs.stanford.edu/people/eroberts/courses/soco/projects/risc/pipelining/index.html. [Accessed: Oct. 5, 2026].
 
 [10] Munich University of Applied Sciences (HM), "Computer Architecture: Pipelining Lecture Slides (ca_2020_03_pipelining)," HM Computer Science. [Online]. Available: https://riscv.cs.hm.edu/slides/ca_2020_03_pipelining.pdf. [Accessed: Oct. 27, 2026].
 
-[11] Anthropic, *Claude (Large Language Model)*. [Online]. Available: https://claude.ai. [Accessed: Dec. 1, 2026].
+[11] Anthropic, *Claude (Large Language Model)*. [Online]. Available: https://claude.ai. [Accessed: Nov. 17, 2026].
 
-[12] Google, *Gemini (Large Language Model)*. [Online]. Available: https://gemini.google.com. [Accessed: Dec. 1, 2026].
+[12] Google, *Gemini (Large Language Model)*. [Online]. Available: https://gemini.google.com. [Accessed: Oct. 1, 2026].
