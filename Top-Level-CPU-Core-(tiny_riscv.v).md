@@ -123,7 +123,7 @@ flowchart LR
     WB_CTRL -.->|WritebackSel| WB
     WB -->|writeback_data| RF
 ```
-[Open Interactive Pan & Zoom Diagram](https://<curtsk4-source>.github.io/<TinyRV-26>/tiny_riscv Core Datapath Block Diagram (IF → ID → EX → MEM → WB).html)]
+[Open Interactive tiny_riscv Block Diagram](https://USER.github.io/REPO/tiny_riscv%20Core%20Datapath%20Block%20Diagram%20%28IF%20%E2%86%92%20ID%20%E2%86%92%20EX%20%E2%86%92%20MEM%20%E2%86%92%20WB%29.html)
 
 | Signal | Direction | Width | Role in System |
 | :--- | :--- | :--- | :--- |
