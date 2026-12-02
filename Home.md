@@ -79,7 +79,7 @@ These stages and the execution of their various functionalities rely on several 
 
 A block diagram of the completed cpu core, including fpga control, is show below:
 
-<img width="1376" height="768" alt="FPGA Top-Level Wrapper (fpga v)   CPU Core System Block Diagram" src="https://github.com/user-attachments/assets/8c5f4d86-5be3-4863-b265-b6532dacaf20" />
+<img width="8192" height="2452" alt="Halt and Load-Stall Control Architecture-2026-12-02-151604" src="https://github.com/user-attachments/assets/5edec858-dd51-432d-9557-647e0fdfea09" />
 
 A summary of the signal flow is as follows:
 
