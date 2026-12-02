@@ -135,7 +135,5 @@ always @(*) begin
 end
 
 assign WritebackSel = writeback_select;
-
-Note that halted is cleared only by reset, not by load_pc. To run a second program at a new start_pc after done asserts, reset must pulse.
-
 ```
+Note that halted is cleared only by reset, not by load_pc. To run a second program at a new start_pc after done asserts, reset must pulse.
