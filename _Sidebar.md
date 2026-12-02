@@ -1,17 +1,23 @@
-### TinyRV-26 Wiki
-* **[Overview & ISA](Home)**
-* **CPU Core Components**
-  * [Program Counter (`program_counter.v`)](Program-Counter)
-  * [Instruction Memory (`instruction_memory.v`)](Instruction-Memory)
-  * [Control Unit (`control_unit.v`)](Control-Unit)
-  * [Immediate Generator (`immediate_generator.v`)](Immediate-Generator)
-  * [Register File (`register_file.v`)](Register-File)
-  * [Arithmetic Logic Unit (`alu.v`)](Arithmetic-Logic-Unit)
-  * [Data Memory (`data_memory.v`)](Data-Memory)
-  * [Writeback (`writeback.v`)](Writeback)
-  * [PC Logic (`pc_logic.v`)](PC-Logic)
-  * [Top-Level Core (`tiny_riscv.v`)](Tiny-RISC-V-Core)
-* **[DE1-SoC Control (`fpga.v`)](DE1-SoC-Control)**
-* **[Bare-Metal C Compilation](Bare-Metal-C-Compilation)**
-* **[Verification, Synthesis & Demo](Verification-and-Results)**
-* **[Developer Guide & Citations](Developer-Guide-and-Citations)**
+### **TinyRV-26 Wiki**
+* [[Home]] (Overview & ISA)
+
+### **CPU Pipeline Stages**
+* [[Fetch (IF)]]
+* [[Decode (ID)]]
+* [[Execute (EX)]]
+* [[Memory (MEM)]]
+* [[Writeback (WB) and Next-PC Logic]]
+
+### **Top-Level & FPGA Control**
+* [[Top-Level CPU Core (tiny_riscv.v)]]
+* [[Control via the DE1-SoC (fpga.v)]]
+
+### **Software, Verification & Hardware**
+* [[Compiling Bare-Metal C Code into RISC-V Machine Code]]
+* [[Top-Level Module and Control Verification Coverage]]
+* [[TinyRV-26 on DE1-SOC]]
+* [[Quartus Prime Synthesis and Timing Results]]
+
+### **Guides & Attribution**
+* [[Extending TinyRV-26: Developer and Classmate Guide]]
+* [[Code Attributions and References]]
