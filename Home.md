@@ -59,6 +59,8 @@ Compared to the Batten TinyRV2 set, our ISA omits 9 instructions: `MUL`, `JALR`,
 
 I’ve dubbed my implementation “TinyRV-26”. This 26-instruction subset achieves the reduction in hardware complexity Dr. Jamieson advised.
 
+---
+
 ## CPU Instruction Pipeline
 
 We will orient our discussion around a high-level overview of the algorithm a CPU executes. A CPU instruction pipeline classically follows five stages throughout the datapath:
