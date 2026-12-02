@@ -91,6 +91,7 @@ initial begin
     for (i = 0; i < 256; i = i + 1) begin
         memory[i] = 32'b0;
     end
+
     $readmemh("../software/program0.mem", memory, 0, 15);
     $readmemh("../software/program1.mem", memory, 16, 31);
     $readmemh("../software/program2.mem", memory, 32, 46);
@@ -106,11 +107,48 @@ end
 
 A main function of the instruction memory is virtual-to-physical compact address translation—an efficient structure mapping virtual addresses to physical addresses. Dedicating a 4 KB block to each of our ten programs would consume 40 KB of memory for 159 instructions. Instead, the module splits incoming `pc` addresses into two fields:
 
-* `assign program_number = pc[15:12];` identifies the active program slot matching the `start_pc` convention in `fpga.v`.
-* `assign program_offset = pc[11:2];` extracts the 10-bit word index within the 4 KB virtual slot, ignoring byte-offset bits `pc[1:0]` and upper bits.
+1. `assign program_number = pc[15:12];` identifies the active program slot matching the `start_pc` convention in `fpga.v`.
+2. `assign program_offset = pc[11:2];` extracts the 10-bit word index within the 4 KB virtual slot, ignoring byte-offset bits `pc[1:0]` and upper bits.
 
 A combinational `case` statement adds `program_offset[7:0]` to each program’s physical base index, packing all 159 instructions contiguously into `memory[0:158]`:
 
 ```verilog
 always @(*) begin
     compact_address = 8'd0;
+    valid_address   = 1'b0;
+
+    case (program_number)
+        4'd0: if (program_offset < 10'd16) begin
+            compact_address = program_offset[7:0];
+            valid_address   = 1'b1;
+        end
+
+        // and so on…
+
+        4'd9: if (program_offset < 10'd26) begin
+            compact_address = 8'd133 + program_offset[7:0];
+            valid_address   = 1'b1;
+        end
+
+        default: begin
+            valid_address = 1'b0;
+        end
+    endcase
+end
+```
+
+The construction of these `if` statement conditions handles bounds checking and out-of-range protection.
+
+Arguably the most important element, the final combinational block defines the asynchronous fetch path. Unlike `data_memory` (which uses M10K block RAM), `instruction_memory` reads combinationally. As soon as `program_counter` updates `pc` on a rising clock edge, the new instruction propagates through decode and executes within the same cycle, eliminating fetch stall states.
+
+### Instruction Memory Verification Coverage (`instruction_memory_tb.v`)
+
+Checking `instruction_memory.v` across 9 test groups (211 assertions):
+
+| Test Category | Test Groups | Verification Scope |
+| :--- | :--- | :--- |
+| ROM Initialization & Word Indexing | Groups 1–2, 7 | Confirms `$readmemh` populates memory accurately and byte addresses (+0, +4, +8, +12, +16) map sequentially to words 0–15. |
+| Alignment & Upper-Bit Masking | Groups 3, 6 | Verifies sub-word offsets (`pc[1:0] = 01, 10, 11`) map to the containing 32-bit word and upper bits `pc[31:16]` are ignored. |
+| Combinational Read Timing | Group 4 | Confirms `instruction` updates combinationally without a clock edge whenever `pc` transitions forward or backward. |
+| Multi-Program Slot Mapping | Groups 5, 9 | Verifies all 10 virtual entry points (`0x0000`–`0x9000`) and exhaustively checks every single instruction across all 10 programs (159 words total). |
+| Out-of-Bounds Protection | Group 8 | Confirms offsets past a program's length (`0x00000040`), invalid program slots (`0x0000A000`), and `0xFFFFFFFF` cleanly return `32'h00000000`. |
