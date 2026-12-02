@@ -2,6 +2,8 @@
 
 Our top-level module `tiny_riscv.v` integrates the 9 core elements into a single-cycle core. The core datapath follows the block diagram below.
 
+<img width="1376" height="768" alt="tiny_riscv Core Datapath Block Diagram (IF → ID → EX → MEM → WB)" src="https://github.com/user-attachments/assets/6aff5edd-f45a-4f50-aae6-603a35a63e17" />
+
 ```verilog
 module tiny_riscv (
 	input wire clk,
