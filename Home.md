@@ -48,15 +48,16 @@ Upon completion, my CPU supports a subset of 26 instructions from the base RV32I
 | System / Halt | EBREAK | 1 |
 | **Total** | – | **26** |
 
-Compared to the Batten TinyRV2 set, our ISA omits 9 instructions: `MUL`, `JALR`, `CSRR`, `CSRW`, `BNE`, `BLT`, `BGE`, `BLTU`, and `BGEU`. We have also added the `EBREAK` instruction as part of our method to interface with the CPU via the DE1-SoC.
-
-I’ve dubbed my implementation “TinyRV-26”. This 26-instruction subset achieves the reduction in hardware complexity Dr. Jamieson advised. I used Claude to identify particularly challenging hardware implementations required by certain instructions and recommend instructions to be cut as follows:
+I used Claude to identify particularly challenging hardware implementations required by certain instructions and recommend instructions to be cut as follows:
 
 * **Single-flag branching (`BEQ` only)** – The ALU only needs to output a zero flag. This avoids building a separate branch comparator unit for `<`, `>=`, and unsigned comparisons without the loss of expressive power. Any branch (`BNE`, `BLT`, `BGE`) can still be synthesized in software by pairing `SLT` / `SLTU` with `BEQ` against `x0`.
 * **Word-aligned memory (`LW` / `SW` only)** – Dropping `LB`, `LH`, `SB`, and `SH` eliminates byte-lane masking, read-modify-write logic, and sub-word sign-extension hardware in data memory.
 * **Skipping `MUL` and `JALR`** – Skipping `MUL` avoids consuming FPGA DSP blocks or long combinational multiply paths. Skipping `JALR` simplifies the `next_pc` mux by removing additional paths.
 * **Replacing TinyRV2’s FIFO-backed CSRs with `EBREAK` + direct `a0` readout** – Removes an entire CSR register file and stall controller, making the CPU self-contained on the FPGA.
 
+Compared to the Batten TinyRV2 set, our ISA omits 9 instructions: `MUL`, `JALR`, `CSRR`, `CSRW`, `BNE`, `BLT`, `BGE`, `BLTU`, and `BGEU`. We have also added the `EBREAK` instruction as part of our method to interface with the CPU via the DE1-SoC.
+
+I’ve dubbed my implementation “TinyRV-26”. This 26-instruction subset achieves the reduction in hardware complexity Dr. Jamieson advised.
 ---
 
 ## CPU Instruction Pipeline
