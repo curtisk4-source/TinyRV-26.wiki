@@ -110,29 +110,4 @@ A more detailed, datapath-only diagram of the `tiny_riscv` module is presented i
 
 ## Internal Component Implementation & Verification Coverage with Icarus Verilog
 
-The following sections define the purpose of the aforementioned internal components and walk through my process for verifying each component’s correctness.
-
 In my initial project proposal, I outlined the process by which I would build out testbenches and simulate my modules to ensure they were working correctly. I followed this approach to the letter during my project, using Icarus Verilog via the MSYS2 build environment. In addition to covering my Verilog implementation, I will discuss the test groups and assertions I used in my test cases.
-
----
-
-### Fetch (IF)
-
-The Fetch step involves the CPU retrieving the next instruction from memory using the Program Counter (PC) to locate it and loading it into the instruction bus.
-
-#### Program Counter (`program_counter.v`)
-
-A 32-bit synchronous state register that holds the current instruction byte address `pc` and controls execution flow, stalls, program slot loading, and halting.
-
-The program counter is by far the easiest core component to implement in Verilog, and the module declaration is defined as follows:
-
-```verilog
-module program_counter (
-	input wire clk,
-	input wire reset,
-	input wire enable,
-	input wire load_pc,
-	input wire [31:0] start_pc,
-	input wire [31:0] next_pc,
-	output reg [31:0] pc
-);
