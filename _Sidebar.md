@@ -20,4 +20,4 @@
 
 ### **Guides & Attribution**
 * [[Extending TinyRV-26: Developer and Classmate Guide]]
-* [[Code Attributions and References]]
+* [[Attributions and References]]
