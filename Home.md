@@ -58,7 +58,6 @@ I used Claude to identify particularly challenging hardware implementations requ
 Compared to the Batten TinyRV2 set, our ISA omits 9 instructions: `MUL`, `JALR`, `CSRR`, `CSRW`, `BNE`, `BLT`, `BGE`, `BLTU`, and `BGEU`. We have also added the `EBREAK` instruction as part of our method to interface with the CPU via the DE1-SoC.
 
 I’ve dubbed my implementation “TinyRV-26”. This 26-instruction subset achieves the reduction in hardware complexity Dr. Jamieson advised.
----
 
 ## CPU Instruction Pipeline
 
