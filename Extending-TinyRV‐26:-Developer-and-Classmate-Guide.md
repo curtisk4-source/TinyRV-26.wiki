@@ -24,6 +24,6 @@ The test programs I used can be replaced with your own C routine(s) using the to
 
 If you want to restore one of the omitted TinyRV2 instructions (such as `BNE`, `BLT`, or `JALR`), follow this hardware-to-verification workflow:
 
-* **Control Unit Decoding:** Add the instruction's `opcode`, `funct3`, and `funct7` pattern to the decoder `case` structure and drive the appropriate datapath control signals (`RegWrite`, `ALUSrc`, `Branch`, `Jump`, `ALUControl`, and `ImmSrc`).
-* **Datapath & Branch Logic:** If the instruction requires a new operation, add a new `alu_control` case in `alu.v`. For additional conditional branches (e.g., `BNE`), update `pc_logic.v` to evaluate inverted or comparison-based `Zero` flag conditions alongside `Branch`.
-* **Simulation Verification:** Targeted test cases can be added to `control_unit_tb.v`, `alu_tb.v`, and `pc_logic_tb.v` to extend test coverage to new implementations. Execute `./run_tests.sh` in MSYS2 or an environment of your choice (containing Icarus Verilog) to verify your additions pass simulation without breaking any of the existing 630 baseline assertions before synthesizing on the FPGA.
+* Add the instruction's `opcode`, `funct3`, and `funct7` pattern to the decoder `case` structure and drive the appropriate datapath control signals (`RegWrite`, `ALUSrc`, `Branch`, `Jump`, `ALUControl`, and `ImmSrc`).
+* If the instruction requires a new operation, add a new `alu_control` case in `alu.v`. For additional conditional branches (e.g., `BNE`), update `pc_logic.v` to evaluate inverted or comparison-based `Zero` flag conditions alongside `Branch`.
+* Targeted test cases can be added to `control_unit_tb.v`, `alu_tb.v`, and `pc_logic_tb.v` to extend test coverage to new implementations. Execute `./run_tests.sh` in MSYS2 or an environment of your choice (containing Icarus Verilog) to verify your additions pass simulation without breaking any of the existing 630 baseline assertions before synthesizing on the FPGA.
