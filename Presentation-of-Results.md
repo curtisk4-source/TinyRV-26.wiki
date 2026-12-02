@@ -55,7 +55,6 @@ Running `run_tests.sh` via the terminal, we see all 10 test suites pass. Our imp
    ALL TESTBENCH SUITES PASSED!
 ==================================
 ```
-
 A beautiful sight… but that's not quite good enough—let's put it on the DE1-SoC and verify all 10 preloaded programs on hardware.
 ---
 
