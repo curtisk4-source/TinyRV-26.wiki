@@ -1,7 +1,7 @@
 ### **TinyRV-26 Wiki**
 * [[Home]] (Overview & ISA)
 
-### **CPU Pipeline Stages**
+### **CPU Pipeline Stages & Implementation**
 * [[Fetch (IF)]]
 * [[Decode (ID)]]
 * [[Execute (EX)]]
