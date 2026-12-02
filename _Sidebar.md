@@ -1,5 +1,5 @@
 ### **TinyRV-26 Wiki**
-* [[Home]] (Overview & ISA)
+* [[Home]]
 
 ### **Project Requirements**
 * [[High-Level Description of Problem]]
