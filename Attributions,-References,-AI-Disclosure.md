@@ -11,7 +11,7 @@ To satisfy course attribution requirements, the table below distinguishes module
 | **RISC-V Cross-Compilation Toolchain** | Liviu Ionescu (xPack Dev Tools) [5] | Precompiled `riscv-none-elf-gcc` (v15.2.0-1) and `riscv-none-elf-objcopy` binaries bundled in the repository and driven by `compile_programs.py` to generate `.mem` files. |
 | **Technical Documentation & Report Structuring** | Google Gemini [12] | Consulted for report organization, IEEE citation formatting, and technical editing of the project documentation. |
 
-> **AI Consultation Disclosure:** Anthropic Claude [11] and Google Gemini [12] were used strictly in an advisory and editorial capacity for architectural trade-off analysis, debugging guidance, and report structuring; all synthesizable Verilog modules, testbenches, and Python build scripts were authored and verified by the project creator.
+> **AI Usage Disclosure:** Anthropic Claude [11] and Google Gemini [12] were used in an advisory and editorial capacity for architectural trade-off analysis, debugging guidance, and report structuring; all synthesizable Verilog modules, testbenches, and Python build scripts were authored and verified by the project creator.
 
 ---
 
