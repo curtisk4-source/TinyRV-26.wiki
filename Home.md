@@ -79,7 +79,7 @@ These stages and the execution of their various functionalities rely on several 
 
 A block diagram of the completed cpu core, including fpga control, is show below:
 
-<img width="8192" height="2452" alt="Halt and Load-Stall Control Architecture-2026-12-02-151604" src="https://github.com/user-attachments/assets/5edec858-dd51-432d-9557-647e0fdfea09" />
+[Open Interactive tiny_riscv_onfpga_tb Testbench Diagram](https://curtisk4-source.github.io/TinyRV-26/blockdiagram_control.html)
 
 A summary of the signal flow is as follows:
 
