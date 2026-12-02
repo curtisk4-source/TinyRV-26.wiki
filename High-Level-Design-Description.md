@@ -96,7 +96,7 @@ flowchart LR
     DISP_MUX -->|"display_data [23:0]"| DEC
     DEC -->|"7-seg encoding"| HEX
 ```
-[Open Interactive tiny_riscv_onfpga_tb Testbench Diagram](https://curtisk4-source.github.io/TinyRV-26/blockdiagram_control.html)
+[Open Interactive Block Diagram](https://curtisk4-source.github.io/TinyRV-26/blockdiagram_control.html)
 
 A summary of the signal flow is as follows:
 
