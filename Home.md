@@ -95,9 +95,9 @@ These stages and the execution of their various functionalities rely on several 
 
 ## System Overview and Architecture
 
-A block diagram of the completed CPU core, including FPGA top-level control, is shown below:
+A block diagram of the completed cpu core, including fpga control, is show below:
 
-![FPGA Top-Level Wrapper and Tiny RISC-V CPU Core Block Diagram](REPLACE_WITH_FPGA_TOP_LEVEL_IMAGE_URL)
+<img width="1376" height="768" alt="FPGA Top-Level Wrapper (fpga v)   CPU Core System Block Diagram" src="https://github.com/user-attachments/assets/a8eebd79-5106-4248-9c77-42431c2bea83" />
 
 A summary of the signal flow is as follows:
 * **Control & Setup** – `SW[3:0]` selects from one of 10 predefined program slots. These slots contain preloaded compiled C-code tests of the CPU’s functionality and are discussed in more detail later. `KEY[1]` is debounced to trigger the FPGA FSM, which sets `start_pc = {16'b0, SW[3:0], 12'b0}` and starts `tiny_riscv`.
