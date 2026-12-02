@@ -2,7 +2,7 @@
 
 ## Problem Description & Project Background
 
-Implementing a functional central processing unit (CPU) on a Field-Programmable Gate Array (FPGA) requires balancing architectural completeness against hardware complexity, timing constraints, and finite on-chip memory resources. While a full commercial processor supports dozens of instructions, privileged execution modes, and external DRAM controllers, translating all of those features directly into Verilog for an undergraduate hardware platform introduces significant routing congestion, multi-cycle memory bottlenecks, and verification overhead.
+Implementing a functional central processing unit (CPU) on a Field-Programmable Gate Array (FPGA) requires balancing architectural completeness against hardware complexity, timing constraints, and finite on-chip memory resources. While a full commercial processor supports dozens of instructions, privileged execution modes, and external DRAM controllers, translating all of those features directly into Verilog for an undergraduate is a good bit beyond the scope of my skills.
 
 The goal of this project is to design, verify, and synthesize TinyRV-26—a self-contained, 32-bit RISC-V processor core deployed on the Terasic DE1-SoC FPGA development board. Specifically, the system solves three core design challenges:
 
