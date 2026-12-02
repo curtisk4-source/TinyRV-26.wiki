@@ -1,143 +1,93 @@
 # Memory (MEM)
 
-The Memory step handles data reads and writes between the CPU and on-chip RAM for load (`LW`, `LH`, `LB`, `LHU`, `LBU`) and store (`SW`, `SH`, `SB`) instructions using the effective byte address computed by the ALU.
+The Memory step reads from or writes to data memory as specified by load (`LW`) and store (`SW`) instructions.
 
 ---
 
 ## Data Memory
 
-A synchronous 1024-word (4 KB) read/write RAM designed to infer Cyclone V M10K embedded block memory, supporting byte, halfword, and word accesses with sign/zero extension on loads.
+10 KB (2,560 × 32-bit words) of synchronous read-write RAM targeted at Cyclone V M10K embedded block RAM. It enforces word-aligned addressing, bounds checking, and write gating.
 
 ```verilog
 module data_memory (
     input  wire        clk,
-    input  wire        mem_read,
-    input  wire        mem_write,
-    input  wire [2:0]  funct3,
-    input  wire [31:0] addr,
-    input  wire [31:0] write_data,
-    output reg  [31:0] read_data
+    input  wire        reset,
+    input  wire        enable,
+    input  wire        MemRead,
+    input  wire        MemWrite,
+    input  wire [31:0] Address,
+    input  wire [31:0] WriteData,
+    output wire [31:0] ReadData
 );
 ```
 
 | Signal | Direction | Width | Role in System |
 | :--- | :--- | :--- | :--- |
-| `clk` | Input | 1 | 50 MHz system clock (`CLOCK_50`) |
-| `mem_read` | Input | 1 | Enables a synchronous read from RAM |
-| `mem_write` | Input | 1 | Enables a synchronous write to RAM |
-| `funct3` | Input | 3 | Encodes access width and sign extension (`LB`/`LH`/`LW`/`LBU`/`LHU`, `SB`/`SH`/`SW`) |
-| `addr` | Input | 32 | Effective byte address from `alu` (`rs1_data + imm`) |
-| `write_data` | Input | 32 | Store operand (`rs2_data`) routed from `register_file` |
-| `read_data` | Output | 32 | Loaded 32-bit word (sign- or zero-extended for byte/halfword loads) |
+| `clk` | Input | 1 | System clock driving synchronous RAM reads, RAM writes, and `read_valid` |
+| `reset` | Input | 1 | Synchronous active-high reset; blocks writes and forces `ReadData` to `0` |
+| `enable` | Input | 1 | Global execution enable; gates writes and suppresses `ReadData` when low |
+| `MemRead` | Input | 1 | Load strobe driven by `control_unit.MemRead` (`LW`) |
+| `MemWrite` | Input | 1 | Store strobe driven by `control_unit.MemWrite` (`SW`) |
+| `Address` | Input | 32 | Byte address computed by `alu.result` (`rs1 + imm`) |
+| `WriteData` | Input | 32 | 32-bit store payload from `register_file.read_data2` (`rs2`) |
+| `ReadData` | Output | 32 | Registered 32-bit load data (gated to `0` on invalid, disabled, or reset cycles) |
 
-### M10K Block RAM Storage & Byte-Enable Writes
+### M10K Block RAM Inference & Read-Before-Write Semantics
 
-To map cleanly onto Cyclone V M10K blocks without consuming logic registers, the 4 KB memory is organized as a 1024 × 32-bit word array indexed by `addr[11:2]`, while `addr[1:0]` selects the target byte or halfword lane:
+The 2,560 × 32-bit array is annotated with `(* ramstyle = "M10K" *)` and placed inside a minimal synchronous `always` block with no reset logic inside it. Hardware block RAMs cannot clear all words in a single clock cycle; adding a reset loop over memory would force Quartus to synthesize over 80,000 flip-flops instead of M10K blocks.
 
 ```verilog
-reg [31:0] memory [0:1023];
-
-wire [9:0] word_addr   = addr[11:2];
-wire [1:0] byte_offset = addr[1:0];
-
-// Synchronous write with byte/halfword/word granularity
-always @(posedge clk) begin
-    if (mem_write) begin
-        case (funct3)
-            3'b000: begin // SB (Store Byte)
-                case (byte_offset)
-                    2'b00: memory[word_addr][7:0]   <= write_data[7:0];
-                    2'b01: memory[word_addr][15:8]  <= write_data[7:0];
-                    2'b10: memory[word_addr] <= write_data[7:0];
-                    2'b11: memory[word_addr] <= write_data[7:0];
-                endcase
-            end
-            3'b001: begin // SH (Store Halfword)
-                if (byte_offset[1] == 1'b0)
-                    memory[word_addr][15:0]  <= write_data[15:0];
-                else
-                    memory[word_addr] <= write_data[15:0];
-            end
-            3'b010: begin // SW (Store Word)
-                memory[word_addr] <= write_data;
-            end
-        endcase
-    end
-end
+// 2560 words x 32 bits -> Cyclone V M10K block RAM
+(* ramstyle = "M10K" *)
+reg [31:0] memory [0:2559];
 ```
 
-### Synchronous Reads & Sub-Word Extraction
+Because `ram_q <= memory[word_address]` executes alongside `if (we) memory[word_address] <= WriteData` using non-blocking assignments, simultaneous reads and writes to the same address follow **read-before-write (old-data)** semantics—matching native M10K single-port behavior.
 
-Because Cyclone V M10K block RAM requires a registered address/read cycle, the raw 32-bit word is latched on `posedge clk`, and a combinational extraction block slices and sign- or zero-extends the result according to `funct3` and the registered `byte_offset`:
+### Word Alignment, Bounds Checking & Write Gating
+
+`word_address = Address[13:2]` drops the lowest two byte-offset bits and slices a 12-bit word index, ignoring the upper address bits. Because the physical array holds 2,560 words rather than a full power-of-two 4,096 words, `address_valid = (word_address < 12'd2560)` restricts access to valid indices, blocks out-of-range writes, and forces `ReadData` to `0`.
+
+The stack pointer (`sp = 32'h000003FC`) defined in the Register File sits cleanly inside this 10 KB window and can be raised as high as `32'h000027FC` for programs requiring more than 1 KB of stack/data space.
 
 ```verilog
-reg [31:0] raw_word;
-reg [1:0]  latched_offset;
-reg [2:0]  latched_funct3;
+wire [11:0] word_address  = Address[13:2];
+wire        address_valid = (word_address < 12'd2560);
+wire        we            = !reset && enable && address_valid && MemWrite;
 
-always @(posedge clk) begin
-    if (mem_read) begin
-        raw_word       <= memory[word_addr];
-        latched_offset <= byte_offset;
-        latched_funct3 <= funct3;
-    end
-end
-
-reg [7:0]  selected_byte;
-reg [15:0] selected_half;
-
-always @(*) begin
-    case (latched_offset)
-        2'b00: selected_byte = raw_word[7:0];
-        2'b01: selected_byte = raw_word[15:8];
-        2'b10: selected_byte = raw_word;
-        2'b11: selected_byte = raw_word;
-    endcase
-
-    selected_half = latched_offset[1] ? raw_word : raw_word[15:0];
-
-    case (latched_funct3)
-        3'b000:  read_data = {{24{selected_byte[7]}},  selected_byte}; // LB
-        3'b001:  read_data = {{16{selected_half[15]}}, selected_half}; // LH
-        3'b010:  read_data = raw_word;                                 // LW
-        3'b100:  read_data = {24'b0, selected_byte};                   // LBU
-        3'b101:  read_data = {16'b0, selected_half};                   // LHU
-        default: read_data = 32'b0;
-    endcase
-end
+reg [31:0] ram_q;
+reg        read_valid;
 ```
 
----
+Gating write enable with `we = !reset && enable && address_valid && MemWrite` ensures `reset` takes priority over simultaneous write strobes and preserves existing RAM contents during resets, halts, or out-of-range stores.
 
-## Single-Cycle Load Stall (`load_stall`)
+### Registered Read Output & Load Stall
 
-Unlike `instruction_memory` (which reads asynchronously), `data_memory` uses synchronous M10K reads—meaning loaded data is not valid until the clock edge *after* the address is presented. To handle this without adding a full pipeline, `cpu.v` implements a 1-bit `load_stall` state register that stretches every load instruction across two clock cycles:
-
-1. **Cycle 1 (`mem_read = 1`, `load_stall = 0`):** The ALU presents the address to `data_memory`, `pc` is frozen (`enable = 0`), `register_file` write-back is suppressed, and `load_stall` transitions to `1` on the rising clock edge as `raw_word` is latched.
-2. **Cycle 2 (`mem_read = 1`, `load_stall = 1`):** `read_data` is now valid on the write-back bus. `register_file` writes the loaded value to `rd`, `pc` advances to `pc + 4`, and `load_stall` clears back to `0`.
+Rather than placing reset/enable multiplexers inside the RAM block itself, a separate 1-bit flip-flop (`read_valid`) captures `address_valid && MemRead` on the exact same `posedge clk` that latches `ram_q`. This guarantees a clean zero output whenever a cycle is reset, disabled, non-read, or out of bounds:
 
 ```verilog
-reg load_stall;
-
+// Track whether the read was valid on that clock edge
 always @(posedge clk) begin
-    if (reset)
-        load_stall <= 1'b0;
-    else if (mem_read && !load_stall)
-        load_stall <= 1'b1;
+    if (reset || !enable)
+        read_valid <= 1'b0;
     else
-        load_stall <= 1'b0;
+        read_valid <= address_valid && MemRead;
 end
+
+assign ReadData = read_valid ? ram_q : 32'b0;
 ```
 
-All non-load instructions complete in 1 clock cycle, while loads cleanly take 2 cycles without requiring distributed LUT RAM for data storage.
+> **Note:** Because M10K block RAM outputs are registered, `LW` data is not available combinationally in the same cycle `Address` is presented—it becomes valid after the rising clock edge. Consequently, the top-level CPU controller introduces a **1-cycle load stall** before `register_file` latches `ReadData`.
 
 ### Data Memory Verification Coverage (`data_memory_tb.v`)
 
-Checking `data_memory.v` across word, halfword, and byte read/write operations:
+Checking `data_memory.v` across 17 test groups (40 assertions):
 
-| Test Category | Verification Scope |
-| :--- | :--- |
-| Word Access (`SW` / `LW`) | Verifies synchronous 32-bit writes and reads across multiple addresses, including boundary indices `0x000` and `0xFFC`. |
-| Byte Access (`SB` / `LB` / `LBU`) | Tests all four `byte_offset` lanes (`00`–`11`), confirming non-target bytes in the same word remain undisturbed and verifying signed vs. unsigned extension on bit 7 (`0x80` -> `0xFFFFFF80` vs. `0x00000080`). |
-| Halfword Access (`SH` / `LH` / `LHU`) | Tests lower (`00`) and upper (`10`) halfword lanes, confirming adjacent halfwords remain intact and verifying signed vs. unsigned extension on bit 15. |
-| Control Gating | Confirms `mem_write = 0` prevents unintended overwrites and `mem_read = 0` holds output state cleanly. |
+| Test Category | Test Groups | Verification Scope |
+| :--- | :--- | :--- |
+| Basic Read/Write, Retention & Overwrites | Groups 2, 3, 4, 10, 11 | Single/consecutive stores and loads, multi-address retention, repeated overwrites (`10` → `100` → `200`), and writes with `MemRead = 0`. |
+| Reset & Control Signal Gating | Groups 1, 6, 7, 8, 9, 17 | Confirms `reset` forces `ReadData = 0` and overrides simultaneous `MemWrite` without corrupting stored RAM data; verifies `enable = 0`, `MemWrite = 0`, and `MemRead = 0` properly gate writes and zero out reads. |
+| Boundary Data Patterns | Group 5 | Validates full 32-bit data integrity across `0x00000000`, `0xFFFFFFFF`, `0x7FFFFFFF`, `0x80000000`, `0xAAAAAAAA`, and `0x55555555`. |
+| Simultaneous Read/Write Semantics | Group 12 | Asserts both `MemRead` and `MemWrite` on the same cycle, verifying read-before-write returns old data (`200`) on the write edge while committing new data (`999`) for the subsequent read. |
+| Word Alignment & Upper-Bit Aliasing | Groups 13, 14 | Confirms byte offsets `00`/`01`/`10`/`11` resolve to the same word (`0x40`–`0x43`), and verifies upper bits above `Address[13]` (`0x00010040`, `0x12340040`) are ignored. |
+| Address Bounds & Out-of-Range Safety | Groups 15, 16 | Tests first (`0x00000000`) and last (`0x000027FC`) valid words, and verifies out-of-range reads (`0x2800`, `0x2804`, `0xFFFFFFFF`) return `0` while out-of-range writes are silently ignored. |
