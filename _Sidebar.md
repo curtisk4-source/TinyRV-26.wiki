@@ -1,16 +1,17 @@
 ### TinyRV-26 Wiki
-* **[1. Overview & ISA](Home)**
-* **[2. CPU Core Architecture](CPU-Core-Architecture)**
-  * [Program Counter](CPU-Core-Architecture#program-counter-program_counterv)
-  * [Instruction Memory](CPU-Core-Architecture#instruction-memory-instruction_memoryv)
-  * [Control Unit](CPU-Core-Architecture#control-unit-control_unitv)
-  * [Immediate Generator](CPU-Core-Architecture#immediate-generator-immediate_generatorv)
-  * [Register File](CPU-Core-Architecture#register-file-register_filev)
-  * [Arithmetic Logic Unit](CPU-Core-Architecture#arithmetic-logic-unit-aluv)
-  * [Data Memory](CPU-Core-Architecture#data-memory-data_memoryv)
-  * [Writeback Mux](CPU-Core-Architecture#writeback-writebackv)
-  * [PC Logic](CPU-Core-Architecture#pc-logic-pc_logicv)
-  * [Top-Level Core (`tiny_riscv`)](CPU-Core-Architecture#top-level-cpu-core-tiny_riscvv)
-* **[3. DE1-SoC & C Toolchain](DE1-SoC-Control-and-Compilation)**
-* **[4. Verification & Results](Verification-and-Results)**
-* **[5. Developer Guide & Citations](Developer-Guide-and-Citations)**
+* **[Overview & ISA](Home)**
+* **CPU Core Components**
+  * [Program Counter (`program_counter.v`)](Program-Counter)
+  * [Instruction Memory (`instruction_memory.v`)](Instruction-Memory)
+  * [Control Unit (`control_unit.v`)](Control-Unit)
+  * [Immediate Generator (`immediate_generator.v`)](Immediate-Generator)
+  * [Register File (`register_file.v`)](Register-File)
+  * [Arithmetic Logic Unit (`alu.v`)](Arithmetic-Logic-Unit)
+  * [Data Memory (`data_memory.v`)](Data-Memory)
+  * [Writeback (`writeback.v`)](Writeback)
+  * [PC Logic (`pc_logic.v`)](PC-Logic)
+  * [Top-Level Core (`tiny_riscv.v`)](Tiny-RISC-V-Core)
+* **[DE1-SoC Control (`fpga.v`)](DE1-SoC-Control)**
+* **[Bare-Metal C Compilation](Bare-Metal-C-Compilation)**
+* **[Verification, Synthesis & Demo](Verification-and-Results)**
+* **[Developer Guide & Citations](Developer-Guide-and-Citations)**
