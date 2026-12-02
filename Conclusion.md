@@ -1,0 +1,13 @@
+# Conclusion
+
+We have presented the design, verification, and hardware deployment of TinyRV-26, a custom 32-bit RISC-V processor core implemented in Verilog on the Terasic DE1-SoC FPGA. By tailoring Christopher Batten's TinyRV2 specification down to an essential 26-instruction subset of RV32I, the architecture eliminated high-overhead hardware structures—including multipliers, sub-word byte-lane masking, multi-flag branch comparators, and FIFO-backed CSRs—without sacrificing the ability to compile and run bare-metal C programs.
+
+Across each stage of the processor datapath—Fetch, Decode, Execute, Memory, and Writeback—key engineering trade-offs were made to harmonize single-cycle execution with Cyclone V hardware constraints. Notable architectural solutions included virtual-to-physical compact ROM translation to pack 10 programs into 256 words of combinational instruction memory, a unified zero-flag ALU path, and a two-cycle synchronous load stall (`load_wait`) in `tiny_riscv.v` to accommodate registered M10K block RAM reads during `LW` instructions. Wrapped inside the top-level `fpga.v` four-state FSM controller, the processor operates completely standalone on the DE1-SoC, allowing users to select, launch, and display the hexadecimal return values of 10 preloaded C programs using only `SW[3:0]`, `KEY[1:0]`, and `HEX5`–`HEX0`.
+
+Both simulation and physical synthesis confirmed the reliability and efficiency of the implementation:
+
+* **Functional Verification:** All 10 modular and system-level testbenches passed in Icarus Verilog, clearing 630 out of 630 assertions and executing 178 end-to-end simulation cycles across all 10 C test programs.
+* **Hardware Synthesis & Timing:** Quartus Prime compilation used just 1,592 ALMs (5% logic utilization), 0 DSP blocks, and 81,920 block memory bits, achieving a worst-case Fmax of 56.03 MHz—comfortably exceeding the DE1-SoC's 50 MHz clock requirement.
+* **On-Board Execution:** Flashing the bitstream onto the DE1-SoC verified all 10 programs on physical hardware, matching every expected hexadecimal output on the seven-segment displays.
+
+For future iterations, TinyRV-26 provides a clean foundation that can be extended to support full RV32I instruction coverage (such as `JALR` and sub-word `LB`/`SB` byte-enable masking), expanded to a 5-stage pipelined datapath with hazard forwarding to push Fmax higher, or interfaced with VGA/UART peripherals for richer on-board I/O.
