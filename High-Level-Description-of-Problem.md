@@ -1,0 +1,9 @@
+# Problem Description & Project Background
+
+Implementing a functional central processing unit (CPU) on a Field-Programmable Gate Array (FPGA) requires balancing architectural completeness against hardware complexity, timing constraints, and finite on-chip memory resources. While a full commercial processor supports dozens of instructions, privileged execution modes, and external DRAM controllers, translating all of those features directly into Verilog for an undergraduate hardware platform introduces significant routing congestion, multi-cycle memory bottlenecks, and verification overhead.
+
+The goal of this project is to design, verify, and synthesize TinyRV-26—a self-contained, 32-bit RISC-V processor core deployed on the Terasic DE1-SoC FPGA development board. Specifically, the system solves three core design challenges:
+
+* Stripping down the standard RISC-V integer instruction set to an essential 26-instruction subset that eliminates costly hardware blocks (such as hardware multipliers, sub-word byte-lane masking, and multi-comparator branch units) while preserving full Turing-completeness and the ability to execute compiled C code.
+* Bridging the timing mismatch between a single-cycle datapath and the Cyclone V's synchronous M10K embedded block RAM—which requires a clock edge to latch read data—without stalling the entire pipeline unnecessarily.
+* Enabling users to load, execute, and inspect multiple bare-metal C programs directly on the DE1-SoC using physical slide switches (`SW[3:0]`), debounced pushbuttons (`KEY[1:0]`), and seven-segment hexadecimal displays (`HEX5`–`HEX0`), without relying on a host computer, JTAG debugger, or operating system during runtime.
