@@ -4,65 +4,64 @@ Our top-level module `tiny_riscv.v` integrates the 9 core elements into a single
 
 ```mermaid
 flowchart LR
-    flowchart LR
     %% Top-Level I/O
     subgraph IO_IN [Top-Level Inputs]
         direction TB
         IN_EN([enable])
         IN_LOADPC([load_pc])
-        IN_STARTPC([start_pc 31:0])
+        IN_STARTPC(["start_pc [31:0]"])
     end
 
     subgraph IO_OUT [Top-Level Outputs]
         direction TB
         OUT_DONE([done])
-        OUT_RES([result 31:0])
+        OUT_RES(["result [31:0]"])
     end
 
     %% Global Control & Stall
     subgraph CTRL_SYS [Halt & Load-Stall Control]
         direction TB
-        HALT[Halt Control<br/>EBREAK == 32'h00100073<br/>halted / cpu_active]
-        STALL[Load Stall Control<br/>1-Cycle Sync DMEM<br/>load_wait / load_stall]
+        HALT["Halt Control<br/>EBREAK == 32'h00100073<br/>halted / cpu_active"]
+        STALL["Load Stall Control<br/>1-Cycle Sync DMEM<br/>load_wait / load_stall"]
     end
 
     %% Fetch Stage
     subgraph FETCH [Fetch]
         direction TB
-        PC[Program Counter<br/>PC]
+        PC["Program Counter<br/>PC"]
         PC4((+4))
-        IMEM[Instruction Memory<br/>IMEM]
-        PCL[PC Logic<br/>PCL]
+        IMEM["Instruction Memory<br/>IMEM"]
+        PCL["PC Logic<br/>PCL"]
     end
 
     %% Decode Stage
     subgraph DECODE [Decode & Control]
         direction TB
-        DEC[Instruction Decoder<br/>opcode, rd, rs1, rs2,<br/>funct3, funct7]
-        CU[Control Unit<br/>CU]
-        RF[Register File<br/>RF]
-        IG[Immediate Generator<br/>IG]
+        DEC["Instruction Decoder<br/>opcode, rd, rs1, rs2,<br/>funct3, funct7"]
+        CU["Control Unit<br/>CU"]
+        RF["Register File<br/>RF"]
+        IG["Immediate Generator<br/>IG"]
     end
 
     %% Execute Stage
     subgraph EXEC [Execute]
         direction TB
-        MUX_A{ALU A Mux<br/>opcode}
-        MUX_B{ALU B Mux<br/>ALUSrc}
+        MUX_A{"ALU A Mux<br/>opcode"}
+        MUX_B{"ALU B Mux<br/>ALUSrc"}
         ALU[ALU]
     end
 
     %% Memory Stage
     subgraph MEM [Memory]
         direction TB
-        DMEM[Data Memory<br/>DMEM]
+        DMEM["Data Memory<br/>DMEM"]
     end
 
     %% Writeback Stage
     subgraph WRITEBACK [Writeback]
         direction TB
-        WB_CTRL[Writeback Control<br/>opcode -> WritebackSel]
-        WB[Writeback Mux<br/>WB]
+        WB_CTRL["Writeback Control<br/>opcode -> WritebackSel"]
+        WB["Writeback Mux<br/>WB"]
     end
 
     %% --- Top-Level Connections ---
@@ -123,18 +122,6 @@ flowchart LR
     PC4 -->|pc_plus4| WB
     WB_CTRL -.->|WritebackSel| WB
     WB -->|writeback_data| RF
-```
-
-```verilog
-module tiny_riscv (
-	input wire clk,
-	input wire reset,
-	input wire enable,
-	input wire load_pc,
-	input wire [31:0] start_pc,
-	output wire done,
-	output wire [31:0] result
-);
 ```
 
 | Signal | Direction | Width | Role in System |
