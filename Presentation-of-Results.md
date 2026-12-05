@@ -21,7 +21,7 @@ int main(void)
 }
 ```
 
-The contents of the other 10 C-code files are similarly simple. The automated testbench, across 178 total execution cycles, verifies synchronous reset clearing, accurate `load_pc` start address initialization, cycle-accurate execution, and the `EBREAK` functionality described above. Together, the successful execution of these programs verifies that the entirety of our instruction set is in working order. Before deploying onto the DE1-SoC, we simulate these results using Icarus Verilog.
+The contents of the other 9 C-code files are similarly simple. The automated testbench, across 178 total execution cycles, verifies synchronous reset clearing, accurate `load_pc` start address initialization, cycle-accurate execution, and the `EBREAK` functionality described above. Together, the successful execution of these programs verifies that the entirety of our instruction set is in working order. Before deploying onto the DE1-SoC, we simulate these results using Icarus Verilog.
 
 ## Final Test Coverage
 
