@@ -92,7 +92,7 @@ Program 10 (`SW[3:0] = 4'b1010`, base PC `0x0000A000`) serves as the final end-t
 * **Nested Control Flow & Boundary Verification:** Combines a forward conditional branch (`BEQ` inside the loop body) with a backward unconditional jump (`JAL`), testing alternating taken and not-taken branch outcomes—including the edge case `arr[4] = 10` right on the `> 10` threshold.
 * **Authentic Compiler Workload:** Compiled directly from C (`-march=rv32i -mabi=ilp32 -O0`) without hand-written assembly, confirming that the processor correctly supports standard RISC-V stack frames, register conventions, and clean `EBREAK` termination.
 ```
-# Quartus Prime Synthesis & Timing Results
+### Quartus Prime Synthesis & Timing Results
 
 Compiling the complete system (`fpga.v` top-level wrapper and `tiny_riscv` core) in Intel Quartus Prime 23.1std.0 for the Cyclone V (`5CSEMA5F31C6`) confirms that the architectural simplifications achieved both low hardware overhead and timing closure at the board's native 50 MHz clock frequency:
 
