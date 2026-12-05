@@ -14,3 +14,4 @@ After flashing the DE1-SoC, the following encoding can be used to run programs 0
 | **7** | `0111` (`SW2:0` up) | `0000A5` | 165 | Immediate bitwise `ANDI`, `ORI`, `XORI` |
 | **8** | `1000` (`SW3` up) | `002FF8` | 12280 | `LUI`, `AUIPC`, forward `JAL` |
 | **9** | `1001` (`SW3`, `SW0` up) | `000004` | 4 | Signed/unsigned `SLT`, `SLTU`, `SLTI`, `SLTIU` |
+| **10** | `1010` (`SW3`, `SW1` up) | `000033` | 51 | *see previous sections* |
