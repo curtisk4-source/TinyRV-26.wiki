@@ -54,6 +54,8 @@ Program 10 (`SW[3:0] = 4'b1010`, base PC `0x0000A000`) serves as the final end-t
 | **`JAL`** | J-Type Jump | Jumps to the loop-condition check on entry and loops back at the end of each iteration. |
 | **`EBREAK`** | System | Halts execution cleanly with the final result (`0x00000033`) latched in `a0`. |
 
+---
+
 ## Hardware Demonstration
 
 <div align="center">
