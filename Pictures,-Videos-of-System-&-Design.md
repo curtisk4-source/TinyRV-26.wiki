@@ -15,3 +15,5 @@ After flashing the DE1-SoC, the following encoding can be used to run programs 0
 | **8** | `1000` (`SW3` up) | `002FF8` | 12280 | `LUI`, `AUIPC`, forward `JAL` |
 | **9** | `1001` (`SW3`, `SW0` up) | `000004` | 4 | Signed/unsigned `SLT`, `SLTU`, `SLTI`, `SLTIU` |
 | **10** | `1010` (`SW3`, `SW1` up) | `000033` | 51 | *see previous sections* |
+
+[![ECE287 | Final Project | Demonstration](https://img.youtube.com/vi/StTqXEQ2l-Y/0.jpg)](https://www.youtube.com/watch?v=YMRSECeOMlo "ECE287 | Final Project | Demonstration")
