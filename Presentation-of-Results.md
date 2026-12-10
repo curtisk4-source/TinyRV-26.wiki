@@ -54,10 +54,10 @@ Running `run_tests.sh` via the terminal, we see all 10 test suites pass. Our imp
 ==================================
 ```
 
-## Program 11: Conditional Array Filtering (Capstone Test)
+## Program 10: Conditional Array Filtering (Capstone Test)
 
 ### Purpose
-Program 11 (`SW[3:0] = 4'b1010`, base PC `0x0000A000`) serves as the final end-to-end integration test for the TinyRV-26 processor. Whereas Programs 0–9 verify individual instruction families in isolation, Program 10 combines stack memory management, dynamic array indexing, bit-shifting, arithmetic, conditional branching, and loop control inside a single compiler-generated C workload.
+Program 10 (`SW[3:0] = 4'b1010`, base PC `0x0000A000`) serves as the final end-to-end integration test for the TinyRV-26 processor. Whereas Programs 0–9 verify individual instruction families in isolation, Program 10 combines stack memory management, dynamic array indexing, bit-shifting, arithmetic, conditional branching, and loop control inside a single compiler-generated C workload.
 
 ### What the Program Does
 1. **Array Initialization:** Allocates a stack frame and initializes a 6-element signed integer array in Data RAM:
