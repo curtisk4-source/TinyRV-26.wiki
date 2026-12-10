@@ -30,7 +30,7 @@
   </a>
   <br />
   <sub>
-    <b>▶ Click to watch on YouTube:</b>
+    <b>Click to watch on YouTube:</b>
     <a href="https://www.youtube.com/watch?v=YMRSECeOMlo">ECE287 | Final Project | Demonstration</a>
   </sub>
 </div>
