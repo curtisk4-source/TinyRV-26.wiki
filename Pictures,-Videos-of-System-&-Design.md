@@ -1,6 +1,6 @@
 # TinyRV-26 on DE1-SoC
 
-> **Verification Goal:** After flashing the DE1-SoC, toggle switches `SW[3:0]` to select and run programs `0–10`. Matching every expected output on `HEX5–HEX0` confirms a complete Final Project implementation.
+After flashing the DE1-SoC, toggle switches `SW[3:0]` to select and run programs `0–10`. Matching every expected output on `HEX5–HEX0` confirms a complete Final Project implementation.
 
 ---
 
